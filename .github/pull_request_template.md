@@ -1,39 +1,16 @@
-<!-- Source: luisfpires18/ai-workflow templates/github/. Write None where empty. No closing keywords (Fixes/Closes). -->
-Issue: #<n>, or None (owner request: "<quote>")
-Tier: <Small | Standard | Large>
-Risk: <Low | Medium | High> (<reason>)
-Tested commit: <sha>
+Closes #
 
-## Done
-- <change and why>
+## What changed
+<!-- The change and why, in a few lines. -->
 
-## Not done
-- <in-scope work left and why; or None>
+## How it was verified
+<!-- Commands you ran and their result. What you checked the way a user would. Do not list checks you did not run. -->
 
 ## Acceptance criteria
-<!-- Copy boxes from Issue; tick only what a check below proves. -->
-- [ ] <criterion> (proof: <check or evidence>)
+<!-- Copy the boxes from the issue. Tick only what the section above proves. -->
 
-## Checks
-<!-- How: executed | reported | code inspection | image-inspected | video-sampled. Never list unrun checks. -->
-| Command or check | Result | How |
-|---|---|---|
-| `<command>` | <pass/fail, key output> | executed |
+## Decisions
+<!-- Choices you made that the issue left open, each with its reason. Or: None. -->
 
-## Evidence
-<!-- Draft release link (modules/media.md). Never commit media or paste into comments. -->
-| Scenario | File, link, or release tag | Environment |
-|---|---|---|
-| <scenario> | https://github.com/<owner>/<repo>/releases/tag/evidence-<issue>-<slug> | <browser, device, build> |
-
-## Deferred to milestone end
-- <deferred checks; or None>
-
-## Known limits
-- <or None>
-
-## Review
-Codex: <not required (rule n) | plan and code | code>. Verdict: <pending | ACCEPTED | NEED CHANGES round n | DECLINED>
-
-## Owner decision needed
-- <or None>
+## Not done
+<!-- In-scope work left out, known limits, anything the owner must look at. Or: None. -->

@@ -1,2 +1,3 @@
-# Generated. Do not edit.
-Source: `templates/github/` in luisfpires18/ai-workflow. Its `publish-templates` workflow overwrites this repository on every push to master.
+# Default templates
+
+Issue form and PR template for every repository that has none of its own. Copied by hand from `templates/github/` in luisfpires18/ai-workflow-v2.
