@@ -1,143 +1,55 @@
-# Source: luisfpires18/ai-workflow templates/github/ (mirrored to luisfpires18/.github).
-# Field labels become "### <label>" headings; keep in sync with ROADMAP.md and scripts/issue-lint.py.
 name: Task
-description: One approved task for Claude to implement and Codex to review (one task, one outcome, one PR).
-title: "[<PREFIX>-<NNN>] <short outcome>"
-labels: [agent-ready]
+description: One outcome, one pull request. Write it for an agent that cannot ask you anything.
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Make this self-contained so Claude can implement and verify without guessing; put undecided items under **Open questions** with a recommendation.
-        Set **Milestone** in the sidebar. Small (1-2 file) changes need no Issue (`WORKFLOW.md`).
   - type: dropdown
     id: type
     attributes:
       label: Type
-      options: [Implementation, Investigation/plan only]
+      description: Investigation = research or a decision; the answer is a comment, not code.
+      options: [Implementation, Investigation]
     validations: {required: true}
   - type: dropdown
     id: size
     attributes:
       label: Size
-      description: Standard = plan then implement. Large = split into child Issues first.
-      options: [Standard, Large]
+      description: Small = one obvious change, no review. Standard = implement, then independent review. Large = gets split into child issues first.
+      options: [Small, Standard, Large]
+      default: 1
     validations: {required: true}
   - type: dropdown
     id: risk
     attributes:
       label: Risk
-      description: High for saves, networking, security, auth, payments, or migrations (`WORKFLOW.md` "Review").
+      description: High = only for apps with a live production environment, where a mistake would really disrupt it (auth, payments, migrations, deleting data, deploy config). High waits for you to merge.
       options: [Low, Medium, High]
-    validations: {required: true}
-  - type: input
-    id: dependency
-    attributes:
-      label: Dependency
-      description: Issues that must merge first.
-      placeholder: "#12, #13 or None"
     validations: {required: true}
   - type: textarea
     id: goal
     attributes:
       label: Goal
-      description: 1-2 sentences stating what is true when done.
-    validations: {required: true}
-  - type: textarea
-    id: context
-    attributes:
-      label: Context
-      description: Why this exists, docs/files to follow, deploys affected, related Issues; or None.
-    validations: {required: true}
-  - type: textarea
-    id: current
-    attributes:
-      label: Current behavior
-      description: Checkable current behavior, or None for new work.
-    validations: {required: true}
-  - type: textarea
-    id: expected
-    attributes:
-      label: Expected behavior
-      description: Checkable target behavior.
-    validations: {required: true}
-  - type: textarea
-    id: in-scope
-    attributes:
-      label: In scope
-      description: Files, folders, or behaviors to change (one per line).
-      value: "- "
-    validations: {required: true}
-  - type: textarea
-    id: out-of-scope
-    attributes:
-      label: Out of scope (do NOT touch)
-      description: What must not change (one per line).
-      value: "- "
+      description: What is true when this is done, and why it matters. One to three sentences.
     validations: {required: true}
   - type: textarea
     id: criteria
     attributes:
       label: Acceptance criteria
-      description: 'Observable checkboxes (never "it works"). Keep tests box or replace with "No tests: docs only".'
+      description: One observable check per box. The agent is done when all are true; the reviewer rejects if one is not. "It works" is not a check.
       value: |
         - [ ]
-        - [ ] Tests added or updated for the touched behavior, asserting observable output.
+        - [ ] Tests cover the new behaviour
     validations: {required: true}
   - type: textarea
-    id: test-command
+    id: out-of-scope
     attributes:
-      label: Test command
-      description: 'Real commands from repo root (one per line); write `<command: find in repo>` if unknown. Use `python .ai/tmp/gate.py`, not `bash .ai/checks.sh`.'
-      render: shell
-    validations: {required: true}
+      label: Out of scope
+      description: What must not change. Leave empty if nothing needs protecting.
   - type: textarea
-    id: test-result
+    id: context
     attributes:
-      label: Expected result
-      description: Expected output and required evidence (screenshots/video), or None.
-    validations: {required: true}
-  - type: textarea
-    id: decisions
-    attributes:
-      label: Decisions already made
-      description: Fixed names, values, libraries, and references; or None.
-    validations: {required: true}
-  - type: textarea
-    id: constraints
-    attributes:
-      label: Constraints
-      description: Behavior to preserve, limits, or avoidances; or None.
-      value: "- No unsolicited refactor.\n"
-    validations: {required: true}
-  - type: textarea
-    id: hints
-    attributes:
-      label: Hints
-      description: Optional pointers (files, helpers, past PRs).
+      label: Context
+      description: Decisions already made, files or docs to follow, providers or budget for assets, hints. Leave empty if the goal says it all.
   - type: input
-    id: asset-provider
+    id: depends-on
     attributes:
-      label: Asset provider
-      description: Optional (`meshy`, `tripo`, or `polyhaven`, 3D tasks only). Overrides Milestone and PROJECT.
-  - type: input
-    id: audio-provider
-    attributes:
-      label: Audio provider
-      description: Optional (`elevenlabs`, `lyria`, or category map, audio tasks only). Overrides Milestone and PROJECT.
-  - type: input
-    id: image-provider
-    attributes:
-      label: Image provider
-      description: Optional (`openai`, `gemini`, or `import`, 2D tasks only). Overrides Milestone and PROJECT.
-  - type: input
-    id: budget
-    attributes:
-      label: Budget
-      description: 'Optional approved spend, e.g. {"approved": "2026-12-01", "credits": 5000} or "eur".'
-  - type: textarea
-    id: questions
-    attributes:
-      label: Open questions
-      description: Undecided items with recommendations, or None.
-    validations: {required: true}
+      label: Depends on
+      description: Issues that must be closed first, for example "#12 #15". Leave empty if none.
